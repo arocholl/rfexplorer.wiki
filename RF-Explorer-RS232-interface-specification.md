@@ -15,7 +15,7 @@ Note different versions of the firmware may support different commands.
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Request_Config`     | `#<Size>C0` | Request RF Explorer to send `Current_Config` where `<Size>=4 bytes` | 1.05 |
-| `Request_Shutdown`   | `#<Size>CS` | Shutdown RF Explorer unit where `<Size>=4 bytes` | 1.11 |
+| `Request_Shutdown`   | `#<Size>S` | Shutdown RF Explorer unit where `<Size>=4 bytes` | 1.11 |
 | `Request_Hold`       | `#<Size>CH` | Stop spectrum analyzer data dump where `<Size>=4 bytes` | 1.06 |
 | `Request_Reboot`     | `#<Size>r` | Restart RF Explorer unit where `<Size>=3 bytes` | 1.11 |
 | `Change_baudrate`    | `#<Size>c<baudrate_code>` | Switch RF Explorer communication baudrate where `<Size>=4 bytes`. The switch is immediate and it is lost after a reset. Reliable and recommended communication baudrates are 2400bps and 500Kbps only, other modes can be used but may not be reliable in the whole temperature range. Note 'c' is lowercase. | 1.06 |
