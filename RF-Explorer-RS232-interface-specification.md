@@ -23,6 +23,7 @@ Note different versions of the firmware may support different commands.
 | `Enable_LCD`         | `#<Size>L1` | Request RF Explorer to switch LCD back ON and resume all draw activity `<Size>=4 bytes` | 1.08 |
 | `Enable_DumpScreen`  | `#<Size>D1` | Request RF Explorer to dump all screen data where `<Size>=4 bytes`. It will remain active until `Disable_DumpScreen` is sent. | 1.06 |
 | `Disable_DumpScreen` | `#<Size>D0` | Request RF Explorer to stop dump screen data where `<Size>=4 bytes` | 1.06 |
+| `Request_SN` | `#<Size>Cn` | Request Serial Number from RF Explorer device where `<Size>=4 bytes` | 1.12 |
 
 ### These are commands available from PC to RF Explorer _Spectrum Analyzer_ only ###
 
@@ -34,6 +35,7 @@ Note different versions of the firmware may support different commands.
 | `SetCalculator`      | `#<Size>C+<CalcMode>` | Request RF Explorer to set onboard calculator mode `<Size>=5 bytes`| 1.11 |
 | `Request_Tracking`   | `#<Size>C3-K:<Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with RFEGEN `<Size>=22 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
+| `SetDSP`      | `#<Size>Cp<DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
 |  | ` ` |  |  |
 
 
@@ -53,6 +55,7 @@ Note different versions of the firmware may support different commands.
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Screen_data`        | `$D<Byte><Byte>..<Byte><EOL>` | Dump all 128\*8 screen bytes to PC client. The memory is organized as 8 consecutive rows of 128 bytes each. Organized top to bottom. Every bit within the byte represents a pixel ON(1) or OFF(0) being the MSB the upper pixel and the LSB the bottom pixel within the row. | 1.06 |
+| `Serial_Number`      | `#Sn<SerialNumber>` | Send device serial number to PC | 1.12 |
 |  | ` ` |  |  |
 
 ### These are messages sent from RF Explorer _Spectrum Analyzer_ only to PC ###
@@ -60,10 +63,13 @@ Note different versions of the firmware may support different commands.
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Current_Setup`      | `#C2-M:<Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current Spectrum Analyzer model setup and firmware version | 1.06 |
-| `Current_Config`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW>, <AmpOffset>, <CalculatorMode> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.12 | 1.12+ |
-| `Current_Config`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.09+ to include RBW, so the client software must check for string length to know if the RBW is included or not. | 1.09-1.11 |
-| `Current_Config`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI | 1.06-1.08 |
+| `Current_Config 1.12`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW>, <AmpOffset>, <CalculatorMode> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.12 | 1.12+ |
+| `Current_Config 1.11`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span>, <RBW> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI. Note this has been updated in v1.09+ to include RBW, so the client software must check for string length to know if the RBW is included or not. | 1.09-1.11 |
+| `Current_Config 1.08`     | `#C2-F:<Start_Freq>, <Freq_Step>, <Amp_Top>, <Amp_Bottom>, <Sweep_Steps>, <ExpModuleActive>, <CurrentMode>, <Min_Freq>, <Max_Freq>, <Max_Span> <EOL>` | Send current Spectrum Analyzer configuration data. From RFE to PC, will be used by the PC to control PC client GUI | 1.06-1.08 |
 | `Sweep_data`         | `$S<Sample_Steps> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | 1.05 |
+| `Tracking_status` | `#K<0|1>` | Indicates whether tracking mode was enabled '1' or disabled '0'  | 1.12 |
+| `DSP_Mode` | `DSP:<DSP_Mode>` | Send current DSP mode to PC. Note not all DSP modes may be enabled for certain analyzer models  | 1.12 |
+
 |  | ` ` |  |  |
 
 ### These are messages sent from RF Explorer _Signal Generator_ only to PC ###
@@ -99,6 +105,7 @@ Note different versions of the firmware may support different commands.
 | `<Max_Span>`         | `7 ASCII digits, decimal`    | KHZ | Max supported Span value for the selected RF circuit and mode | 1.06 |
 | `<RBW>`              | `5 ASCII digits, decimal`    | KHZ | Resolution Bandwidth currently selected | 1.09 |
 | `<CalcMode>`         | `Binary byte`                | - | 0=NORMAL, 1=MAX, 2=AVG, 3=OVERWRITE, 4=MAX\_HOLD | 1.11 |
+| `<DSP_Mode>`         | `1 ASCII digit, decimal`     | - | 0=DSP Auto, 1=DSP Filter, 2=DSP Fast | 1.12 |
 | `<Freq_Step_KHZ>`    | `7 ASCII digits, decimal`    | KHZ | Value of frequency sweep/tracking step | 1.12 |
 | `<TrackingStep>`     | `Bynary word 16 bits`        | Steps | Number of scan step being used for tracking or sweep mode | 1.12 |
 | `<AmpOffset>`        | `4 ASCII digits, decimal`    | dB | OffsetDB manually specified in the unit, including sign | 1.12 |
@@ -108,6 +115,7 @@ Note different versions of the firmware may support different commands.
 | `<PowerLevel>`       | `1 ASCII digit, decimal`     | - | 0-3=Increasing power level from 0..3 representing nominal 3dB increase power | 1.12 |
 | `<TotalSteps>`       | `4 ASCII digits, decimal`    | Steps | 2-9999 possible steps for Sweep or Tracking mode | 1.12 |
 | `<RFPowerON>`        | `1 ASCII digit, decimal`     | - | 0=RF Power is ON (a RF load MUST be connected), 1=RF Power is OFF | 1.12 |
+| `<SerialNumber>`     | `16 ASCII digit`             | - | Device serial number without slash or other decorations | 1.12 |
 | `<>` | ` ` |  |  |  |
 
 Note: All information while believe to be accurate is not
