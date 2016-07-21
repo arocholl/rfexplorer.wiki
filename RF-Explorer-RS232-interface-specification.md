@@ -48,14 +48,14 @@ Note different versions of the firmware may support different commands.
 | `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump over the tracking step frequency and generate it `<Size>=5 bytes`| 1.12 |
 |  | ` ` |  |  |
 
-### These are commands available from RF Explorer _Any Model_ to PC ###
+### These are messages sent from _Any Model_ RF Explorer to PC ###
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Screen_data`        | `$D<Byte><Byte>..<Byte><EOL>` | Dump all 128\*8 screen bytes to PC client. The memory is organized as 8 consecutive rows of 128 bytes each. Organized top to bottom. Every bit within the byte represents a pixel ON(1) or OFF(0) being the MSB the upper pixel and the LSB the bottom pixel within the row. | 1.06 |
 |  | ` ` |  |  |
 
-### These are commands available from RF Explorer _Spectrum Analyzer_ only to PC ###
+### These are messages sent from RF Explorer _Spectrum Analyzer_ only to PC ###
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
@@ -66,7 +66,7 @@ Note different versions of the firmware may support different commands.
 | `Sweep_data`         | `$S<Sample_Steps> <AdBm>… <AdBm> <EOL>` | Send all dBm sample points to PC client, in binary | 1.05 |
 |  | ` ` |  |  |
 
-### These are commands available from RF Explorer _Signal Generator_ only to PC ###
+### These are messages sent from RF Explorer _Signal Generator_ only to PC ###
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
