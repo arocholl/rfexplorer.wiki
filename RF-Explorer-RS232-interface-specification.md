@@ -41,13 +41,17 @@ Note different versions of the firmware may support different commands.
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
+Note: when enabling RF power in the signal generator with any command, use a RF load in the RF port (antenna, dummy load, etc).
+
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
-| `EnableCW`           | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>` |  Request RFEGen to enable CW signal at frequency and power level specified where `<Size>=31 bytes`. A RF load is required when enabling RF power| 1.12 |
-| `SetSweepStep`       | `#<Size>C4-F:<Freq_Step_KHZ>, <StepMode>` |  Set internal RFEGen step size for Sweep or Tracking `<Size>=16 bytes`. | 1.12 |
-| `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and frequency configuration `<Size>=5 bytes`. A RF load is required when enabling RF power| 1.12 |
+| `EnableCW`           | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=18 bytes`| 1.12 |
+| `EnableFreqSweep`    | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>, <StepDelay>` |  Request RFEGen to start a frequency sweep `<Size>=37 bytes`| 1.15 |
+| `EnableTracking`     | `#<Size>C3-T:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>` |  Request RFEGen to enable Tracking mode `<Size>=31 bytes`| 1.15 |
+| `EnableAmpSweep`     | `#<Size>C3-A:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=31 bytes`| 1.15 |
+| `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
-| `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump over the tracking step frequency and generate it `<Size>=5 bytes`| 1.12 |
+| `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
 |  | ` ` |  |  |
 
 ### These are messages sent from _Any Model_ RF Explorer to PC ###
