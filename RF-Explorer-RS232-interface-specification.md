@@ -36,8 +36,6 @@ Note different versions of the firmware may support different commands.
 | `Request_Tracking`   | `#<Size>C3-K:<Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with RFEGEN `<Size>=22 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
 | `SetDSP`      | `#<Size>Cp<DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
-|  | ` ` |  |  |
-
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
@@ -52,7 +50,6 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
-|  | ` ` |  |  |
 
 ### These are messages sent from _Any Model_ RF Explorer to PC ###
 
@@ -60,7 +57,6 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `Screen_data`        | `$D<Byte><Byte>..<Byte><EOL>` | Dump all 128\*8 screen bytes to PC client. The memory is organized as 8 consecutive rows of 128 bytes each. Organized top to bottom. Every bit within the byte represents a pixel ON(1) or OFF(0) being the MSB the upper pixel and the LSB the bottom pixel within the row. | 1.06 |
 | `Serial_Number`      | `#Sn<SerialNumber>` | Send device serial number to PC | 1.12 |
-|  | ` ` |  |  |
 
 ### These are messages sent from RF Explorer _Spectrum Analyzer_ only to PC ###
 
@@ -74,15 +70,16 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `Tracking_status` | `#K<0|1>` | Indicates whether tracking mode was enabled '1' or disabled '0'  | 1.12 |
 | `DSP_Mode` | `DSP:<DSP_Mode>` | Send current DSP mode to PC. Note not all DSP modes may be enabled for certain analyzer models  | 1.12 |
 
-|  | ` ` |  |  |
-
 ### These are messages sent from RF Explorer _Signal Generator_ only to PC ###
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
-| `Current_Setup`      | `#C3-M:<Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current model setup and firmware version | 1.12 |
-| `Current_Config`     | `#C3-G:<Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data. | 1.12+ |
-|  | ` ` |  |  |
+| `Current_Setup`      			| `#C3-M:<Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current model setup and firmware version | 1.12 |
+| `Current_Config_CW`  			| `#C3-G:<CW_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data if in CW mode. Note: <CW_Freq> is sent twice just to keep compatibility with older messages sent in early beta versions | 1.12+ |
+| `Current_Config_FreqSweep`    | `#C3-F:<Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in frequency sweep mode. | 1.15 |
+| `Current_Config_AmpSweep`     | `#C3-A:<CW_Freq>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in amplitude sweep mode. | 1.15 |
+| `Current_Config`     			| `#C3-*:<Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode. | 1.15 |
+
 
 # Data field list #
 
@@ -98,12 +95,12 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<Sample_Steps>`     | `Binary byte`                | Steps | Number of sweep steps with values which follows | 1.05 |
 | `<AdBm>`             | `Binary byte`                | dBm | Sampled value in dBm, repeated n times one per sample. To get the real value in dBm, consider this an unsigned byte, divide it by two and change sign to negative. For instance a byte=0x11 (17 decimal) will be -17/2= -8.5dBm. This is now normalized and consistent for all modules and setups | 1.06 |
 | `<baudrate_code>`    | `1 ASCII digit, decimal`     | - | Codified values are: 0-500Kbps, 1-1200bps, 2-2400bps, 3-4800bps, 4-9600bps, 5-19200bps, 6-38400bps, 7-57600bps, 8-115200bps | 1.06 |
-| `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5 | 1.06 |
-| `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, NONE:255 | 1.06 |
+| `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6 | 1.15 |
+| `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, 6G:6, NONE:255 | 1.15 |
 | `<Firmware_Version>` | `5 ASCII chars `             | - | Standard format xx.yy, may change format for betas or custom versions | 1.06 |
 | `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for analyzer. For generator, used for tracking or frequency sweep steps (2-9999)| 1.06 |
 | `<ExpModuleActive>`  | `1 ASCII digit, binary `     | - | 1 if the Expansion module is the active circuit, 0 otherwise (the main board is active) | 1.06 |
-| `<CurrentMode>`      | `3 ASCII digits, decimal`    | - | Codified values are SPECTRUM\_ANALYZER:0, RF\_GENERATOR:1, WIFI\_ANALYZER:2, UNKNOWN:255 | 1.06 |
+| `<CurrentMode>`      | `3 ASCII digits, decimal`    | - | Codified values are SPECTRUM\_ANALYZER:0, RF\_GENERATOR:1, WIFI\_ANALYZER:2, ANALYZER\_TRACKING:5, RF\_SNIFFER:6, CW\_TRANSMITTER:60, SWEEP\_FREQUENCY:61, SWEEP\_AMPLITUDE:62, GENERATOR\_TRACKING:63, UNKNOWN:255 | 1.15 |
 | `<Min_Freq>`         | `7 ASCII digits, decimal`    | KHZ | Min supported frequency value for the selected RF circuit and mode | 1.06 |
 | `<Max_Freq>`         | `7 ASCII digits, decimal`    | KHZ | Max supported frequency value for the selected RF circuit and mode | 1.06 |
 | `<Max_Span>`         | `7 ASCII digits, decimal`    | KHZ | Max supported Span value for the selected RF circuit and mode | 1.06 |
@@ -120,7 +117,10 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<RFPowerON>`        | `1 ASCII digit, decimal`     | - | 0=RF Power is ON (a RF load MUST be connected), 1=RF Power is OFF | 1.12 |
 | `<SerialNumber>`     | `16 ASCII digit`             | - | Device serial number without slash or other decorations | 1.12 |
 | `<StepDelay>`        | `5 ASCII digits, decimal`    | ms | Time in millisec used by a sweep or tracking step to remain in same frequency or amplitude value| 1.15 |
-| `<>` | ` ` |  |  |  |
+| `<StartHighPowerSW>` | `1 ASCII digit, decimal`     | - | Same as `<HighPowerSW>` for Sweep start | 1.15 |
+| `<StartPowerLevel>`  | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop  | 1.15 |
+| `<StopHighPowerSW>`  | `1 ASCII digit, decimal`     | - | Same as `<HighPowerSW>` for Sweep stop | 1.15 |
+| `<StopPowerLevel>`   | `1 ASCII digit, decimal`     | - | Same as `<PowerLevel>` for Sweep stop | 1.15 |
 
 Note: All information while believe to be accurate is not
 guaranteed, please contact us if you find any typo or missing data.
