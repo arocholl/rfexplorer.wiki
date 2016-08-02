@@ -18,7 +18,7 @@ Note different versions of the firmware may support different commands.
 | `Request_Shutdown`   | `#<Size>S` | Shutdown RF Explorer unit where `<Size>=3 bytes` | 1.11 |
 | `Request_Hold`       | `#<Size>CH` | Stop spectrum analyzer data dump where `<Size>=4 bytes` | 1.06 |
 | `Request_Reboot`     | `#<Size>r` | Restart RF Explorer unit where `<Size>=3 bytes` | 1.11 |
-| `Change_baudrate`    | `#<Size>c<baudrate_code>` | Switch RF Explorer communication baudrate where `<Size>=4 bytes`. The switch is immediate and it is lost after a reset. Reliable and recommended communication baudrates are 2400bps and 500Kbps only, other modes can be used but may not be reliable in the whole temperature range. Note 'c' is lowercase. | 1.06 |
+| `Change_baudrate`    | `#<Size>c <baudrate_code>` | Switch RF Explorer communication baudrate where `<Size>=4 bytes`. The switch is immediate and it is lost after a reset. Reliable and recommended communication baudrates are 2400bps and 500Kbps only, other modes can be used but may not be reliable in the whole temperature range. Note 'c' is lowercase. | 1.06 |
 | `Disable_LCD`        | `#<Size>L0` | Request RF Explorer to switch LCD OFF and stop all draw activity `<Size>=4 bytes` | 1.08 |
 | `Enable_LCD`         | `#<Size>L1` | Request RF Explorer to switch LCD back ON and resume all draw activity `<Size>=4 bytes` | 1.08 |
 | `Enable_DumpScreen`  | `#<Size>D1` | Request RF Explorer to dump all screen data where `<Size>=4 bytes`. It will remain active until `Disable_DumpScreen` is sent. | 1.06 |
