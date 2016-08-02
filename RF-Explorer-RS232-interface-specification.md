@@ -29,13 +29,13 @@ Note different versions of the firmware may support different commands.
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
-| `AnalyzerConfig`     | `#<Size>C2-F:<Start_Freq>, <End_Freq>, <Amp_Top>, <Amp_Bottom>` | It will change current configuration for RF Explorer where `<Size>=32 bytes` and send current Spectrum Analyzer configuration data back to PC. | 1.06 |
+| `AnalyzerConfig`     | `#<Size>C2-F: <Start_Freq>, <End_Freq>, <Amp_Top>, <Amp_Bottom>` | It will change current configuration for RF Explorer where `<Size>=32 bytes` and send current Spectrum Analyzer configuration data back to PC. | 1.06 |
 | `SwitchModuleMain`   | `#<Size>CM<0>` | Request RF Explorer to enable Mainboard module where `<0> is a binary 0 byte` and `<Size>=5 bytes`| 1.11 |
 | `SwitchModuleExp`    | `#<Size>CM<1>` | Request RF Explorer to enable Expansion module (if available) `<1> is a binary 1 byte` and `<Size>=5 bytes`| 1.11 |
 | `SetCalculator`      | `#<Size>C+<CalcMode>` | Request RF Explorer to set onboard calculator mode `<Size>=5 bytes`| 1.11 |
-| `Request_Tracking`   | `#<Size>C3-K:<Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with RFEGEN `<Size>=22 bytes`| 1.12 |
-| `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
-| `SetDSP`      | `#<Size>Cp<DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
+| `Request_Tracking`   | `#<Size>C3-K: <Start_Freq>, <Freq_Step_KHZ>` | Request RF Explorer to enter tracking mode to work with RFEGEN `<Size>=22 bytes`| 1.12 |
+| `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RF Explorer to jump over the tracking step frequency and measure it immediately `<Size>=5 bytes`| 1.12 |
+| `SetDSP`      | `#<Size>Cp <DSP_Mode>` | Request RF Explorer to set onboard DSP mode `<Size>=5 bytes`| 1.12 |
 
 ### These are commands available from PC to RF Explorer _Signal Generator_ only ###
 
@@ -43,13 +43,13 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
-| `EnableCW`           | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=18 bytes`| 1.12 |
-| `StartFreqSweep`     | `#<Size>C3-F:<Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request RFEGen to start a frequency sweep `<Size>=37 bytes`| 1.15 |
-| `StartTracking`      | `#<Size>C3-T:<Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request RFEGen to enable Tracking mode `<Size>=31 bytes`| 1.15 |
-| `StartAmpSweep`      | `#<Size>C3-A:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <HighPowerSW>, <PowerLevel>, <StepDelay>` |  Request RFEGen to amplitude sweep at CW frequency `<Size>=30 bytes`| 1.15 |
+| `EnableCW`           | `#<Size>C3-F: <CW_Freq>, <HighPowerSW>, <PowerLevel>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=18 bytes`| 1.12 |
+| `StartFreqSweep`     | `#<Size>C3-F: <Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request RFEGen to start a frequency sweep `<Size>=37 bytes`| 1.15 |
+| `StartTracking`      | `#<Size>C3-T: <Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request RFEGen to enable Tracking mode `<Size>=31 bytes`| 1.15 |
+| `StartAmpSweep`      | `#<Size>C3-A: <CW_Freq>, <HighPowerSW>, <PowerLevel>, <HighPowerSW>, <PowerLevel>, <StepDelay>` |  Request RFEGen to amplitude sweep at CW frequency `<Size>=30 bytes`| 1.15 |
 | `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
-| `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
+| `Tracking_Step`      | `#<Size>k <TrackingStep>` | Request RFEGen to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
 
 ### These are messages sent from _Any Model_ RF Explorer to PC ###
 
@@ -74,11 +74,11 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
-| `Current_Setup`      			| `#C3-M:<Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current model setup and firmware version | 1.12 |
-| `Current_Config_CW`  			| `#C3-G:<CW_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data if in CW mode. Note: <CW_Freq> is sent twice just to keep compatibility with older messages sent in early beta versions | 1.12+ |
-| `Current_Config_FreqSweep`    | `#C3-F:<Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in frequency sweep mode. | 1.15 |
-| `Current_Config_AmpSweep`     | `#C3-A:<CW_Freq>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in amplitude sweep mode. | 1.15 |
-| `Current_Config`     			| `#C3-*:<Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode. | 1.15 |
+| `Current_Setup`      			| `#C3-M: <Main_Model>, <Expansion_Model>, <Firmware_Version> <EOL>` | Send current model setup and firmware version | 1.12 |
+| `Current_Config_CW`  			| `#C3-G: <CW_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON> <EOL>` | Send current Signal Generator configuration data if in CW mode. Note: <CW_Freq> is sent twice just to keep compatibility with older messages sent in early beta versions | 1.12+ |
+| `Current_Config_FreqSweep`    | `#C3-F: <Start_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in frequency sweep mode. | 1.15 |
+| `Current_Config_AmpSweep`     | `#C3-A: <CW_Freq>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send current Signal Generator configuration data if in amplitude sweep mode. | 1.15 |
+| `Current_Config`     			| `#C3-*: <Start_Freq>, <CW_Freq>, <TotalSteps>, <Freq_Step_KHZ>, <HighPowerSW>, <PowerLevel>, <PowerStep_Reserved>, <StartHighPowerSW>, <StartPowerLevel>, <StopHighPowerSW>, <StopPowerLevel>, <RFPowerON>, <StepDelay> <EOL>` | Send global configuration settings independently of current working mode. | 1.15 |
 
 
 # Data field list #
