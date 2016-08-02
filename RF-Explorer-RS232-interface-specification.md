@@ -46,9 +46,9 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | **Command**                | **Syntax** | **Comment / Description** | **Firmware Version** |
 |:---------------------------|:-----------|:--------------------------|:---------------------|
 | `EnableCW`           | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=18 bytes`| 1.12 |
-| `EnableFreqSweep`    | `#<Size>C3-F:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>, <StepDelay>` |  Request RFEGen to start a frequency sweep `<Size>=37 bytes`| 1.15 |
-| `EnableTracking`     | `#<Size>C3-T:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>` |  Request RFEGen to enable Tracking mode `<Size>=31 bytes`| 1.15 |
-| `EnableAmpSweep`     | `#<Size>C3-A:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <TotalSteps>, <Freq_Step_KHZ>` |  Request RFEGen to enable CW signal at frequency and power level specified `<Size>=31 bytes`| 1.15 |
+| `StartFreqSweep`     | `#<Size>C3-F:<Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>, <StepDelay>` |  Request RFEGen to start a frequency sweep `<Size>=37 bytes`| 1.15 |
+| `StartTracking`      | `#<Size>C3-T:<Start_Freq>, <HighPowerSW>, <PowerLevel>, <Sweep_Steps>, <Freq_Step_KHZ>` |  Request RFEGen to enable Tracking mode `<Size>=31 bytes`| 1.15 |
+| `StartAmpSweep`      | `#<Size>C3-A:<CW_Freq>, <HighPowerSW>, <PowerLevel>, <HighPowerSW>, <PowerLevel>, <StepDelay>` |  Request RFEGen to amplitude sweep at CW frequency `<Size>=30 bytes`| 1.15 |
 | `EnableRFPower`      | `#<Size>CP1` | Enable RF power with current power level and CW frequency configuration `<Size>=5 bytes`| 1.12 |
 | `DisableRFPower`     | `#<Size>CP0` | Disable RF power `<Size>=5 bytes`| 1.12 |
 | `Tracking_Step`      | `#<Size>k<TrackingStep>` | Request RFEGen to jump to the specific tracking step frequency `<Size>=5 bytes`| 1.12 |
@@ -101,7 +101,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<Main_Model>`       | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5 | 1.06 |
 | `<Expansion_Model>`  | `3 ASCII digits, decimal`    | - | Codified values are 433M:0, 868M:1, 915M:2, WSUB1G:3, 2.4G:4, WSUB3G:5, NONE:255 | 1.06 |
 | `<Firmware_Version>` | `5 ASCII chars `             | - | Standard format xx.yy, may change format for betas or custom versions | 1.06 |
-| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration | 1.06 |
+| `<Sweep_Steps>`      | `4 ASCII digits, decimal `   | Steps | Number of sweep steps in the current configuration, used for analyzer. For generator, used for tracking or frequency sweep steps (2-9999)| 1.06 |
 | `<ExpModuleActive>`  | `1 ASCII digit, binary `     | - | 1 if the Expansion module is the active circuit, 0 otherwise (the main board is active) | 1.06 |
 | `<CurrentMode>`      | `3 ASCII digits, decimal`    | - | Codified values are SPECTRUM\_ANALYZER:0, RF\_GENERATOR:1, WIFI\_ANALYZER:2, UNKNOWN:255 | 1.06 |
 | `<Min_Freq>`         | `7 ASCII digits, decimal`    | KHZ | Min supported frequency value for the selected RF circuit and mode | 1.06 |
@@ -117,7 +117,6 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<CW_Freq>`          | `7 ASCII digits, decimal`    | KHZ | Value of CW frequency for generator, as well as start frequency for Sweep or tracking | 1.12 |
 | `<HighPowerSW>`      | `1 ASCII digit, decimal`     | - | 0=Low Power (attenuator ON), 1=High Power (attenuator OFF) | 1.12 |
 | `<PowerLevel>`       | `1 ASCII digit, decimal`     | - | 0-3=Increasing power level from 0..3 representing nominal 3dB increase power | 1.12 |
-| `<TotalSteps>`       | `4 ASCII digits, decimal`    | Steps | 2-9999 possible steps for Sweep or Tracking mode | 1.12 |
 | `<RFPowerON>`        | `1 ASCII digit, decimal`     | - | 0=RF Power is ON (a RF load MUST be connected), 1=RF Power is OFF | 1.12 |
 | `<SerialNumber>`     | `16 ASCII digit`             | - | Device serial number without slash or other decorations | 1.12 |
 | `<>` | ` ` |  |  |  |
