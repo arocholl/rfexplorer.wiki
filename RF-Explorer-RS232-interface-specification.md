@@ -119,6 +119,7 @@ Note: when enabling RF power in the signal generator with any command, use a RF 
 | `<PowerLevel>`       | `1 ASCII digit, decimal`     | - | 0-3=Increasing power level from 0..3 representing nominal 3dB increase power | 1.12 |
 | `<RFPowerON>`        | `1 ASCII digit, decimal`     | - | 0=RF Power is ON (a RF load MUST be connected), 1=RF Power is OFF | 1.12 |
 | `<SerialNumber>`     | `16 ASCII digit`             | - | Device serial number without slash or other decorations | 1.12 |
+| `<StepDelay>`        | `5 ASCII digits, decimal`    | ms | Time in millisec used by a sweep or tracking step to remain in same frequency or amplitude value| 1.15 |
 | `<>` | ` ` |  |  |  |
 
 Note: All information while believe to be accurate is not
